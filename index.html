@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Raheel — Video Editor</title>
+    <meta name="description" content="Raheel is a video editor specializing in reels, Shorts and social media content. Watch his work and get in touch." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        --ink:#ffffff;
+        --ink-soft:rgba(255,255,255,.82);
+        --dark:#222825;
+        --card-shadow:0 24px 48px rgba(0,0,0,.38), 0 6px 16px rgba(0,0,0,.28);
+        --radius:24px;
+      }
+      *{ box-sizing:border-box; }
+      html{ scroll-behavior:smooth; }
+      body{
+        margin:0;
+        font-family:"Source Sans 3", "Segoe UI", Helvetica, Arial, sans-serif;
+        color:var(--ink);
+        /* Carrd-style full-page gradient: charcoal at the top, warm light at the bottom */
+        background:linear-gradient(180deg,
+          #141b1a 0%,
+          #1c2423 20%,
+          #454d4a 44%,
+          #83867e 64%,
+          #c4c4b8 82%,
+          #eae8dd 100%);
+        min-height:100vh;
+      }
+      button{ font:inherit; }
+      button, a{ -webkit-tap-highlight-color:transparent; }
+      :focus-visible{ outline:2px solid #fff; outline-offset:3px; }
+
+      .column{
+        max-width:460px;
+        margin:0 auto;
+        padding:104px 20px 120px;
+        text-align:center;
+      }
+
+      /* ---------- Intro ---------- */
+      .avatar{
+        width:168px; height:168px;
+        margin:0 auto 44px;
+        border-radius:50%;
+        border:2px solid rgba(255,255,255,.92);
+        background:radial-gradient(circle at 32% 28%, #33403d 0%, #1d2625 58%, #121817 100%);
+        display:flex; align-items:center; justify-content:center;
+        position:relative;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+      }
+      .avatar img{
+        width:100%; height:100%;
+        display:block;
+        border-radius:50%;
+        object-fit:cover;
+      }
+      .avatar .badge{
+        position:absolute; right:6px; bottom:10px;
+        width:40px; height:40px; border-radius:50%;
+        background:#fff; color:#161d1c;
+        display:flex; align-items:center; justify-content:center;
+        box-shadow:0 6px 14px rgba(0,0,0,.35);
+      }
+      .avatar .badge svg{ width:15px; height:15px; margin-left:2px; }
+
+      h1, h2{
+        font-family:"Oswald", sans-serif;
+        font-weight:300;
+        text-transform:uppercase;
+        letter-spacing:.24em;
+        margin:0;
+      }
+      h1{
+        font-size:clamp(34px, 9.4vw, 50px);
+        line-height:1.25;
+        /* compensate for the wide tracking so the line stays optically centred */
+        padding-left:.24em;
+      }
+      .rule{
+        width:86px; height:2px;
+        border:0; margin:34px auto;
+        background:rgba(255,255,255,.85);
+      }
+      .rule.dark{ background:rgba(28,33,31,.55); }
+      .intro-text{
+        margin:0 auto;
+        max-width:400px;
+        font-size:17.5px;
+        font-weight:300;
+        line-height:1.65;
+        color:var(--ink-soft);
+      }
+
+      /* ---------- Work ---------- */
+      .work{ margin-top:6px; }
+      .work h2{
+        font-size:clamp(28px, 7.6vw, 40px);
+        padding-left:.24em;
+        margin-bottom:54px;
+      }
+      .stack{
+        display:flex; flex-direction:column;
+        align-items:center;
+        gap:64px;
+      }
+      .card{
+        position:relative;
+        display:block;
+        padding:0; border:0; cursor:pointer;
+        background:none;
+        border-radius:var(--radius);
+        line-height:0;
+        width:100%;
+      }
+      .card.portrait{ width:min(292px, 76%); }
+      .card img{
+        width:100%; height:auto;
+        display:block;
+        border-radius:var(--radius);
+        box-shadow:var(--card-shadow);
+        transition:transform .35s ease;
+      }
+      .card:hover img, .card:focus-visible img{ transform:scale(1.015); }
+      .play{
+        position:absolute; inset:0;
+        display:flex; align-items:center; justify-content:center;
+        line-height:1;
+      }
+      .play .ring{
+        width:62px; height:62px; border-radius:50%;
+        border:2px solid rgba(255,255,255,.95);
+        background:rgba(10,14,13,.28);
+        display:flex; align-items:center; justify-content:center;
+        transition:transform .25s ease, background .25s ease;
+      }
+      .play svg{ width:20px; height:20px; margin-left:3px; fill:#fff; }
+      .card:hover .ring, .card:focus-visible .ring{
+        transform:scale(1.08);
+        background:rgba(10,14,13,.45);
+      }
+      @media (prefers-reduced-motion: reduce){
+        .card img, .play .ring, .icons a{ transition:none; }
+        html{ scroll-behavior:auto; }
+      }
+
+
+      /* ---------- Contact ---------- */
+      .contact h2{
+        font-size:clamp(30px, 8.4vw, 44px);
+        padding-left:.24em;
+        color:var(--dark);
+        margin-bottom:40px;
+      }
+      .icons{
+        display:flex; justify-content:center; gap:18px; flex-wrap:wrap;
+      }
+      .icons a{
+        width:54px; height:54px; border-radius:50%;
+        border:1.5px solid rgba(28,33,31,.75);
+        color:#202623;
+        display:flex; align-items:center; justify-content:center;
+        text-decoration:none;
+        transition:background .25s ease, color .25s ease, transform .25s ease;
+      }
+      .icons a:hover, .icons a:focus-visible{
+        background:#202623; color:#f2f0e7; transform:translateY(-2px);
+      }
+      .icons svg{ width:24px; height:24px; fill:currentColor; }
+
+      /* ---------- Video modal ---------- */
+      .modal{
+        position:fixed; inset:0; z-index:50;
+        display:none;
+        align-items:center; justify-content:center;
+        background:rgba(8,11,10,.93);
+        padding:20px;
+      }
+      .modal.open{ display:flex; }
+      .modal-box{
+        width:100%;
+        display:flex; flex-direction:column; align-items:center;
+        gap:16px;
+      }
+      .modal-title{
+        font-family:"Oswald", sans-serif;
+        font-weight:300; text-transform:uppercase;
+        letter-spacing:.22em; padding-left:.22em;
+        font-size:clamp(16px, 4.6vw, 22px);
+        color:#fff; text-align:center; margin:0;
+      }
+      .modal video{
+        max-width:min(920px, 94vw);
+        max-height:80vh;
+        width:auto; height:auto;
+        border-radius:14px;
+        background:#000;
+        box-shadow:0 30px 70px rgba(0,0,0,.6);
+      }
+      .modal video.wide{ width:min(920px, 94vw); }
+      .modal-close{
+        position:absolute; top:14px; right:14px;
+        width:46px; height:46px; border-radius:50%;
+        border:1.5px solid rgba(255,255,255,.6);
+        background:rgba(255,255,255,.06); color:#fff;
+        font-size:20px; line-height:1; cursor:pointer;
+        display:flex; align-items:center; justify-content:center;
+      }
+      .modal-close:hover{ background:rgba(255,255,255,.18); }
+
+      @media (max-width:480px){
+        .column{ padding:76px 16px 96px; }
+        .avatar{ width:148px; height:148px; margin-bottom:36px; }
+        .stack{ gap:48px; }
+        .work h2{ margin-bottom:42px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="column">
+
+      <!-- Intro -->
+      <section aria-label="Introduction">
+        <div class="avatar">
+          <img src="pictures/avatar.jpg.jfif" alt="Raheel — video editor, portrait in a black suit against a dark background" width="672" height="672" />
+          <span class="badge">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg>
+          </span>
+        </div>
+        <h1>Hi, I'm Raheel!</h1>
+        <hr class="rule" />
+        <p class="intro-text">Video Editor specializing in reels, Shorts and social media content — smooth transitions, clean captions and a cinematic finish.</p>
+        <hr class="rule" />
+      </section>
+
+      <!-- Work -->
+      <section class="work" aria-label="My work">
+        <h2>My Work</h2>
+        <div class="stack">
+
+          <button class="card" type="button" data-video="videos/dignifo-brand-ident.mp4" data-title="DIGNIFO — Brand Ident" data-wide="1" aria-label="Play video: DIGNIFO — Brand Ident">
+            <img src="pictures/dignifo-brand-ident.jpg" alt="DIGNIFO brand ident — samurai silhouettes with Japanese typography and a red sun" width="960" height="540" />
+            <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+          <button class="card portrait" type="button" data-video="videos/modern-kitchen-property-reel.mp4" data-title="Modern Kitchen — Property Reel" aria-label="Play video: Modern Kitchen — Property Reel">
+            <img src="pictures/modern-kitchen-property-reel.jpg" alt="Modern Kitchen property reel — a modern kitchen faucet with on-screen text" width="960" height="1707" />
+            <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+          <button class="card" type="button" data-video="videos/luck-vs-skill-explainer.mp4" data-title="Luck vs Skill — Explainer" data-wide="1" aria-label="Play video: Luck vs Skill — Explainer">
+            <img src="pictures/luck-vs-skill-explainer.jpg" alt="Luck vs Skill explainer — split-screen panels labelled LUCK and COMPUTER VISION" width="960" height="540" />
+            <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+          <button class="card portrait" type="button" data-video="videos/purple-7-salon-promo.mp4" data-title="Purple 7 — Salon Promo" aria-label="Play video: Purple 7 — Salon Promo">
+            <img src="pictures/purple-7-salon-promo.jpg" alt="Purple 7 salon promo — a presenter in the salon with on-screen text" width="960" height="1707" />
+            <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+          <button class="card portrait" type="button" data-video="videos/property-tour-499.mp4" data-title="4.99% — Property Tour" aria-label="Play video: 4.99% — Property Tour">
+            <img src="pictures/property-tour-499.jpg" alt="Property tour — a modern house exterior at dusk with warm lights on" width="960" height="1707" />
+            <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+          <button class="card portrait" type="button" data-video="videos/aston-martin-db11-car-reel.mp4" data-title="Aston Martin DB11 — Car Reel" aria-label="Play video: Aston Martin DB11 — Car Reel">
+            <img src="pictures/aston-martin-db11-car-reel.jpg" alt="Aston Martin DB11 car reel — the car being wrapped in a moody garage with bold on-screen captions" width="960" height="1707" />
+            <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+          <button class="card portrait" type="button" data-video="videos/david.mp4" data-title="David Goggins" data-wide="1" aria-label="Play video: David Goggins ">
+           <img src="pictures/david.jpeg" alt="David Goggins – The Couch" width="960" height="1707" />
+           <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+
+           <button class="card portrait" type="button" data-video="videos/PropertyByKazy.mp4" data-title="Property By Kazy" data-wide="1" aria-label="Play video: Property By Kazy ">
+           <img src="pictures/PropertyByKazy.jpeg" alt="Property By Kazy" width="960" height="1707" />
+           <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+          </button>
+        
+          <button class="card" type="button" data-video="videos/Personal Brand.mp4" data-title="Personal Brand" data-wide="1" aria-label="Play video:Personal Brand">
+          <img src="pictures/personal brand.jpeg" alt="Personal Brand" width="960" height="540" />
+          <span class="play"><span class="ring"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.8v12.4c0 .9 1 1.5 1.8 1L14 9a1.15 1.15 0 0 0 0-2L4.8.9C4 .4 3 .9 3 1.8Z"/></svg></span></span>
+         </button>
+
+        </div>
+      </section>
+
+      <hr class="rule dark" />
+
+      <!-- Contact -->
+      <section class="contact" aria-label="Contact">
+        <h2>Lets contact</h2>
+        <div class="icons">
+          <a href="https://www.instagram.com/rahe.eledits" target="_blank" rel="noopener" aria-label="Raheel on Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.8.07 3.25.15 4.73 1.68 4.88 4.88.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.19-1.63 4.73-4.88 4.88-1.22.06-1.6.07-4.8.07s-3.58-.01-4.8-.07c-3.25-.15-4.73-1.68-4.88-4.88C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.95 3.9 2.42 7.15 2.27 8.37 2.21 8.8 2.2 12 2.2Zm0 3.7a6.1 6.1 0 1 0 0 12.2 6.1 6.1 0 0 0 0-12.2Zm0 10.06a3.96 3.96 0 1 1 0-7.92 3.96 3.96 0 0 1 0 7.92Zm6.35-11.7a1.43 1.43 0 1 0 0 2.85 1.43 1.43 0 0 0 0-2.85Z"/></svg>
+          </a>
+          <a href="https://wa.me/923158776158" target="_blank" rel="noopener" aria-label="Raheel on WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
+          </a>
+          <a href="mailto:raheeleditor49@gmail.com" aria-label="Email Raheel">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13A2.5 2.5 0 0 1 19.5 21h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.6-.5 7.4 5.9L19.4 5H4.6ZM20 7.24l-7.55 6.03a.8.8 0 0 1-.9 0L4 7.24V18.5c0 .28.22.5.5.5h15c.28 0 .5-.22.5-.5V7.24Z"/></svg>
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Video player -->
+    <div class="modal" id="playerModal" role="dialog" aria-modal="true" aria-labelledby="playerTitle" hidden>
+      <button class="modal-close" id="playerClose" type="button" aria-label="Close video">&#10005;</button>
+      <div class="modal-box">
+        <h3 class="modal-title" id="playerTitle"></h3>
+        <video id="playerVideo" controls playsinline preload="metadata"></video>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var modal = document.getElementById('playerModal');
+        var video = document.getElementById('playerVideo');
+        var title = document.getElementById('playerTitle');
+        var closeBtn = document.getElementById('playerClose');
+        var lastFocus = null;
+
+        function openPlayer(card) {
+          lastFocus = card;
+          title.textContent = card.getAttribute('data-title') || '';
+          video.classList.toggle('wide', card.getAttribute('data-wide') === '1');
+          video.src = card.getAttribute('data-video');
+          modal.hidden = false;
+          modal.classList.add('open');
+          document.body.style.overflow = 'hidden';
+          closeBtn.focus();
+          var p = video.play();
+          if (p && p.catch) { p.catch(function () {}); }
+        }
+        function closePlayer() {
+          video.pause();
+          video.removeAttribute('src');
+          video.load();
+          modal.classList.remove('open');
+          modal.hidden = true;
+          document.body.style.overflow = '';
+          if (lastFocus) { lastFocus.focus(); }
+        }
+
+        var cards = document.querySelectorAll('.card');
+        for (var i = 0; i < cards.length; i++) {
+          cards[i].addEventListener('click', function () { openPlayer(this); });
+        }
+        closeBtn.addEventListener('click', closePlayer);
+        modal.addEventListener('click', function (e) { if (e.target === modal) { closePlayer(); } });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && modal.classList.contains('open')) { closePlayer(); }
+        });
+
+      })();
+    </script>
+  </body>
+</html>
